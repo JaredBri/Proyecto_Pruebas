@@ -1,15 +1,14 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Libros
-from .models import Categoria
+from .models import Libros, Categoria, Usuario
 from django.contrib.auth import login, authenticate
 from django.views.generic import CreateView, FormView
-from forms import RegisterForm,LoginForm
+from .forms import RegisterForm,LoginForm
 
 # Vistas relacionadas con Gestion de Usuario
 class RegisterView(CreateView):
     form_class = RegisterForm
     template_name = 'register.html'
-    success_url = '/index/'
+    success_url = ''
     succes_message = "%(name)s Se ha creado exitosamente!"
 
     def form_valid(self, form):
@@ -18,14 +17,14 @@ class RegisterView(CreateView):
         login(request, form.save())
 
         if request.user.admin:
-            return redirect('/index/')
+            return redirect('perfil')
         
-        return redirect('/index/' + str(request.user.id))
+        return redirect('index')
     
 class LoginView(FormView):
     form_class = LoginForm
     template_name = 'login.html'
-    success_url = '/Inicio/'
+    success_url = ''
     succes_message = "%(name)s Se ha creado exitosamente!"
 
     def form_valid(self, form):
@@ -38,13 +37,17 @@ class LoginView(FormView):
             login(request, user)
             if not remember_me:
                 request.session.set_expiry(0)
-            if user.admin or user.tecnico:
-                return redirect('/Administracion/')
-            return redirect('/Inicio/' + str(user.id))
+            if user.admin:
+                return redirect('perfil', id=user.id)
+            return redirect('perfil', id=user.id)
         return super(LoginView, self).form_invalid(form)
 
-def perfil(request):
-    return render(request, 'usuario.html')
+def perfil(request, id):
+    perfil_usuario = get_object_or_404(Usuario, id=id)
+    
+    return render(request, 'usuario.html', {
+        'perfil_usuario': perfil_usuario
+    })
 
 # Vistas relacionadas con la navegación
 def index(request):

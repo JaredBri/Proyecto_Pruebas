@@ -82,41 +82,40 @@
                     <!-- Bloque de Usuario / Login -->
                     <div>
                         {% if user.is_authenticated %}
-                            <div>
+                            <div class="d-flex align-items-center flex-wrap gap-2">
                                 {% if user.admin %}
-                                    <div>
-                                        <button onclick="window.location.href='/admin/'">
-                                            🛠️ Ir a Administración
-                                        </button>
-                                        
-                                        <form method="post" action="{% url 'logout' %}">
-                                            {% csrf_token %}
-                                            <button type="submit">Cerrar Sesión</button>
-                                        </form>
-                                    </div>
+                                    <a href="/admin/" class="btn btn-sm btn-outline-warning text-dark fw-semibold" title="Ir a Administración">
+                                        <i class="bi bi-tools me-1"></i> Admin
+                                    </a>
                                 {% endif %}
-                                    <button onclick="window.location.href='/usuario/{{ user.id }}/'">
-                                        {% user.usuario %}
+                                
+                                <a href="{% url 'perfil' user.id %}" class="btn btn-sm btn-outline-dark fw-semibold">
+                                    <i class="bi bi-person-circle me-1"></i> {{ user.usuario }}
+                                </a>
+
+                                <form method="post" action="{% url 'logout' %}" class="m-0">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-box-arrow-right me-1"></i> Salir
                                     </button>
+                                </form>
                             </div>
                         {% else %}
-                            <div>              
-                                <div>
-                                    <button class="btn" onclick="window.location.href='/login/'">
-                                        🔑 Iniciar Sesión
-                                    </button>
-                                    <button class="btn" onclick="window.location.href='/register/'">
-                                        📝 Registrarse
-                                    </button>
-                                </div>
+                            <div class="d-flex align-items-center gap-2">             
+                                <a href="{% url 'login' %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-key me-1"></i> Iniciar Sesión
+                                </a>
+                                <a href="{% url 'register' %}" class="btn btn-sm btn-dark">
+                                    <i class="bi bi-person-plus me-1"></i> Registrarse
+                                </a>
                             </div>
                         {% endif %}
                     </div>
 
                     <!-- Botón del Carrito -->
-                    <a href="#" class="btn-carrito">
+                    <a href="{% url 'carrito' %}" class="btn-carrito position-relative">
                         <i class="bi bi-cart3"></i>
-                        <span class="badge-carrito">0</span>
+                        <span class="badge-carrito badge rounded-pill bg-danger">0</span>
                     </a>
                 </div>
             </div>

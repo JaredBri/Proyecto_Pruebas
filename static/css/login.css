@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Estilos de la Página de Inicio de Sesión (login.css)
+   ========================================================================== */
+
+/* Fondo general y centrado de la tarjeta de login */
+body {
+    background-color: #fcf8f2;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Contenedor principal de la tarjeta de inicio de sesión */
+.contenedor-login {
+    background-color: #ffffff;
+    max-width: 420px;
+    width: 100%;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f0e6d8;
+}
+
+/* Título principal */
+.contenedor-login h2 {
+    font-family: 'Merriweather', serif;
+    color: #2c221e;
+    font-weight: 700;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Estilos para los campos del formulario de Django ({{ form }}) */
+.contenedor-login form p {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.contenedor-login label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #5c4d44;
+    margin-bottom: 6px;
+}
+
+.contenedor-login input[type="text"],
+.contenedor-login input[type="password"],
+.contenedor-login input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcd2c4;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #faf7f2;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.contenedor-login input[type="text"]:focus,
+.contenedor-login input[type="password"]:focus,
+.contenedor-login input[type="email"]:focus {
+    outline: none;
+    border-color: #8c6d53;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(140, 109, 83, 0.15);
+}
+
+/* Botón de envío (Iniciar Sesión) */
+.contenedor-login input[type="submit"] {
+    width: 100%;
+    background-color: #4a3525;
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 10px;
+}
+
+.contenedor-login input[type="submit"]:hover {
+    background-color: #35251a;
+}
+
+/* Texto de registro adicional */
+.contenedor-login p:last-of-type {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #666666;
+}
+
+.contenedor-login a {
+    color: #8c6d53;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contenedor-login a:hover {
+    text-decoration: underline;
+    color: #4a3525;
+}

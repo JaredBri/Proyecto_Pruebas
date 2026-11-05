@@ -1,15 +1,15 @@
 from django.db import models
-from django.contrib.auth.models import User
-from django.contrib.auth.models import (BaseUserManager, AbstractBaseUser)
+from django.contrib.auth.hashers import make_password
+from django.contrib.auth.models import (BaseUserManager, AbstractBaseUser, PermissionsMixin)
 
 # super usuario: jared
-# password: Yajairo.135
+# password: 123456
 
 class UserManager(BaseUserManager):
-    def create_user(self, correo,usuario=None, password=None,fecha_nacimiento=None,nombre=None,apellido=None,rut=None, admin=False):
+    def create_user(self, correo,usuario, password=None,fecha_nacimiento=None,nombre=None,apellido=None,rut=None, **extra_fields):
         if not correo:
             raise ValueError('deben tener correos')
-        if not Usuario:
+        if not usuario:
             raise ValueError('Deben tener nombres de usuario')
         user = self.model(
             correo=self.normalize_email(correo),  
@@ -18,32 +18,50 @@ class UserManager(BaseUserManager):
             apellido=apellido,
             rut=rut,
             fecha_nacimiento=fecha_nacimiento,
+            **extra_fields
             
         )
         user.set_password(password)
-        user.admin = admin
-        user.save()
+        user.save(using=self._db)
         return user
 
-    def create_superuser(self, correo,usuario):
-        user = self.create_user(
-            correo,usuario
+    def create_superuser(self, correo,usuario, password=None, fecha_nacimiento=None,nombre=None,apellido=None,rut=None, **extra_fields):
+        
+        extra_fields.setdefault('admin', True)
+        extra_fields.setdefault('is_staff', True)
+        extra_fields.setdefault('is_superuser', True)
+        extra_fields.setdefault('is_active', True)
+
+        if extra_fields.get('is_staff') is not True:
+            raise ValueError('El superusuario debe tener is_staff=True')
+
+        if extra_fields.get('is_superuser') is not True:
+            raise ValueError('El superusuario debe tener is_superuser=True')
+        
+        return self.create_user(
+            correo=correo,
+            usuario=usuario,
+            password=password,
+            fecha_nacimiento=fecha_nacimiento,
+            nombre=nombre,
+            apellido=apellido,
+            rut=rut,
+            **extra_fields
         )
-        user.admin = True
-        user.save()
-        return user
     
-class Usuario(AbstractBaseUser):
-    nombre = models.CharField(verbose_name='',max_length=30,)
-    apellido = models.CharField(verbose_name='',max_length=30,)
-    rut = models.CharField(verbose_name='',max_length=12,unique=True,)
-    correo = models.EmailField(verbose_name='',max_length=70,unique=True,)
-    usuario = models.CharField(verbose_name='',max_length=50,unique=True,)
-    fecha_nacimiento = models.DateField(verbose_name='',max_length=50,unique=False,null=True,)
-    admin = models.BooleanField(default=False) 
+class Usuario(AbstractBaseUser, PermissionsMixin):
+    nombre = models.CharField(verbose_name='Nombre',max_length=30,)
+    apellido = models.CharField(verbose_name='Apellido',max_length=30,)
+    rut = models.CharField(verbose_name='RUT',max_length=12,unique=True,)
+    correo = models.EmailField(verbose_name='Correo electronico',max_length=70,unique=True,)
+    usuario = models.CharField(verbose_name='Nombre de usuario',max_length=50,unique=True,)
+    fecha_nacimiento = models.DateField(verbose_name='Fecha de nacimiento',null=True,blank=True,)
+    admin = models.BooleanField(default=False)
+    is_staff = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True) 
 
     USERNAME_FIELD = 'usuario'
-    REQUIRED_FIELDS = ['correo','rut']
+    REQUIRED_FIELDS = ['correo','rut', 'nombre', 'apellido']
 
     def get_full_name(self):
         return self.correo
@@ -62,7 +80,7 @@ class Usuario(AbstractBaseUser):
         return self.usuario
     
 class Carrito(models.Model):
-    usuario = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
+    usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, null=True, blank=True)
     creado_en = models.DateTimeField(auto_now_add=True)
     completado = models.BooleanField(default=False)
 
@@ -118,7 +136,7 @@ class ItemCarrito(models.Model):
     cantidad = models.PositiveIntegerField(default=1)
 
     def __str__(self):
-        return f"{self.cantidad} x {self.libro.titulo}"
+        return f"{self.cantidad} x {self.libro.nombre}"
 
     # subtotal de libro específico
     def subtotal(self):

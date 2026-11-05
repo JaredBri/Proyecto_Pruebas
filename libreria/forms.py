@@ -1,5 +1,5 @@
 from django import forms
-from models import Usuario
+from .models import Usuario
 
 class RegisterForm(forms.ModelForm):
     password = forms.CharField(label='', widget=forms.PasswordInput(attrs={'placeholder': 'contraseña'}))
@@ -16,7 +16,7 @@ class RegisterForm(forms.ModelForm):
         
     def clean_email(self):
         email = self.cleaned_data.get('correo')
-        qs = Usuario.objects.filter(email=email)
+        qs = Usuario.objects.filter(correo=email)
         if qs.exists():
             raise forms.ValidationError("El correo ya esta en uso")
         return email

@@ -1,8 +1,133 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block extra_css %}{% endblock %}
+{% block title %} Perfil de Usuario | Librería {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'CSS/usuario.css' %}">
+{% endblock %}
 
 {% block content %}
-<h1>estas en tu usuario</h1>
+<div class="profile-container">
+
+    <!-- Encabezado del Perfil -->
+    <header class="profile-header">
+        <div class="profile-avatar">
+            <span class="avatar-initials">{{ perfil_usuario.nombre|slice:":1"|upper }}{{ perfil_usuario.apellido|slice:":1"|upper }}</span>
+        </div>
+        <div class="profile-title">
+            <h2>{{ perfil_usuario.nombre }} {{ perfil_usuario.apellido }}</h2>
+            <p class="username">@{{ perfil_usuario.usuario }}</p>
+            {% if perfil_usuario.admin or perfil_usuario.is_superuser %}
+                <span class="badge badge-admin">Administrador</span>
+            {% else %}
+                <span class="badge badge-user">Cliente</span>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="profile-grid">
+
+        <!-- Columna Izquierda: Información Personal -->
+        <section class="card profile-card">
+            <h3><i class="fas fa-user-circle"></i> Información Personal</h3>
+            <hr class="divider">
+            <ul class="info-list">
+                <li>
+                    <strong>RUT:</strong> 
+                    <span>{{ perfil_usuario.rut }}</span>
+                </li>
+                <li>
+                    <strong>Correo Electrónico:</strong> 
+                    <span>{{ perfil_usuario.correo }}</span>
+                </li>
+                <li>
+                    <strong>Fecha de Nacimiento:</strong> 
+                    <span>{% if perfil_usuario.fecha_nacimiento %}{{ perfil_usuario.fecha_nacimiento|date:"d/m/Y" }}{% else %}No registrada{% endif %}</span>
+                </li>
+                <li>
+                    <strong>Estado de Cuenta:</strong> 
+                    {% if perfil_usuario.is_active %}
+                        <span class="status-active">Activa</span>
+                    {% else %}
+                        <span class="status-inactive">Inactiva</span>
+                    {% endif %}
+                </li>
+            </ul>
+
+            <div class="profile-actions">
+                <a href="#" class="btn btn-secondary">Editar Perfil</a>
+                <a href="{% url 'logout' %}" class="btn btn-danger">Cerrar Sesión</a>
+            </div>
+        </section>
+
+        <!-- Columna Derecha: Vista Condicional (Admin vs Usuario) -->
+        <section class="card profile-content">
+            
+            {% if user.admin or user.is_superuser %}
+                <!-- ================= VISTA ADMINISTRADOR ================= -->
+                <div class="admin-panel">
+                    <h3><i class="fas fa-tools"></i> Panel de Administración</h3>
+                    <p class="section-desc">Bienvenido al panel de control. Desde aquí puedes gestionar el catálogo y la tienda.</p>
+
+                    <div class="admin-actions-grid">
+                        <a href="/admin/libreria/libros/add/" class="admin-card">
+                            <div class="icon-box"><i class="fas fa-plus-circle"></i></div>
+                            <h4>Agregar Libro</h4>
+                            <p>Añadir nuevos títulos al catálogo de la librería.</p>
+                        </a>
+
+                        <a href="/admin/libreria/categoria/add/" class="admin-card">
+                            <div class="icon-box"><i class="fas fa-folder-plus"></i></div>
+                            <h4>Agregar Categoría</h4>
+                            <p>Crear nuevas categorías de libros.</p>
+                        </a>
+
+                        <a href="/admin/libreria/usuario/" class="admin-card">
+                            <div class="icon-box"><i class="fas fa-users-cog"></i></div>
+                            <h4>Gestionar Usuarios</h4>
+                            <p>Administrar cuentas, permisos y roles.</p>
+                        </a>
+
+                        <a href="/admin/" class="admin-card highlight">
+                            <div class="icon-box"><i class="fas fa-cogs"></i></div>
+                            <h4>Sitio de Admin Django</h4>
+                            <p>Acceso completo a la base de datos.</p>
+                        </a>
+                    </div>
+                </div>
+
+            {% else %}
+                <!-- ================= VISTA USUARIO ESTÁNDAR ================= -->
+                <div class="user-panel">
+                    <h3><i class="fas fa-shopping-bag"></i> Mi Actividad</h3>
+                    <p class="section-desc">Resumen de tus compras e interacción en la librería.</p>
+
+                    <div class="user-stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Pedidos Realizados</span>
+                        </div>
+                        <div class="stat-card">
+                            <a href="{% url 'carrito' %}" class="stat-link">
+                                <span class="stat-number"><i class="fas fa-shopping-cart"></i></span>
+                                <span class="stat-label">Ver Carrito de Compras</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders">
+                        <h4>Historial Reciente</h4>
+                        <div class="empty-state">
+                            <p>Aún no has realizado ninguna compra.</p>
+                            <a href="{% url 'index' %}" class="btn btn-primary">Explorar Catálogo</a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </div>
+</div>
 {% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block links%}
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'CSS/register.css' %}">
 {% endblock %}
 {% block title %} Registro {% endblock %}
@@ -8,7 +8,7 @@
 {% block content %}
 <div class="MainRegister">
     {% if user.is_authenticated %}
-    <script>window.location.href = '/index/';</script>
+    <script>window.location.href = '/perfil/';</script>
     {% else %}
     <h2>Registrarse</h2>
     <form id="Formulario" method="POST">
@@ -27,5 +27,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/inputmask/inputmask.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/jquery.inputmask.bundle.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/css/inputmask.min.css" rel="stylesheet"/>
-    <script src="{% static 'js/register.js' %}"></script>
+    <script src="{% static 'JS/register.js' %}"></script>
 {% endblock js %}

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Categoria, Libros
+from .models import Categoria, Libros, Usuario
 
 @admin.register(Libros)
 class LibrosAdmin(admin.ModelAdmin):
@@ -16,3 +16,4 @@ class LibrosAdmin(admin.ModelAdmin):
         return format_html('<a class="button" href="{}/">✏️Editar</a>', obj.id)
 
 admin.site.register(Categoria)
+admin.site.register(Usuario)

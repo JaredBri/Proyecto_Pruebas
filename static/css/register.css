@@ -1,137 +1,145 @@
-.register-page {
-    min-height: 100vh;
-    background:
-        linear-gradient(90deg, rgba(12, 12, 29, .82), rgba(25, 16, 40, .65) 52%, rgba(12, 12, 29, .8)),
-        url('./images/landingpage.jpg') center 42% / cover fixed;
-}
+/* ==========================================================================
+   Estilos de Registro - Librería Digital y Café (register.css)
+   ========================================================================== */
 
-.MainRegister {
-    width: min(520px, calc(100% - 36px));
-    min-height: calc(100vh - 142px);
-    height: auto;
-    position: relative;
-    margin: 0 auto;
-    padding: 32px clamp(20px, 5vw, 42px);
+body {
+    background-color: #f7f3ec;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c221e;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 14px;
-    background: rgba(15, 17, 35, .68);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, .34);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #fff;
-    font-family: "DM Sans", sans-serif;
 }
 
-.MainRegister p {
-    margin-top: 15px;
-    text-align: center;
-}
-
-.MainRegister p a {
-    color: #ffd18a;
-    text-decoration: none;
-}
-
-.MainRegister p a:hover {
-    color: #fff;
-}
-
-.MainRegister h2 {
-    margin-bottom: 25px;
-    color: #ffe0aa;
-    font-size: 25px;
-    font-weight: 700;
-    text-align: center;
-}
-
-.MainRegister input[type=submit] {
-    width: 200px;
-    height: 40px;
-    display: block;
-    margin: 25px auto 0;
-    border: 0;
-    border-radius: 5px;
-    background: linear-gradient(110deg, #ed536d, #ba4775);
-    box-shadow: 0 8px 24px rgba(191, 71, 117, .3);
-    color: #fff;
-    cursor: pointer;
-    font-weight: 700;
-}
-
-.MainRegister input[type=text],
-.MainRegister input[type=password],
-.MainRegister input[type=email] {
-    width: min(350px, 100%);
-    height: 45px;
-    display: block;
-    margin: 15px auto;
-    padding-left: 10px;
-    border: 2px solid rgba(218, 220, 224, .8);
-    border-radius: 5px;
-    font-family: "DM Sans", sans-serif;
-}
-
-.MainRegister input[type=text]:focus,
-.MainRegister input[type=password]:focus,
-.MainRegister input[type=email]:focus {
-    outline: none;
-    border-color: #ffb585;
-    box-shadow: 0 0 0 3px rgba(255, 181, 133, .2);
-}
-
-.MainRegister input,
-.MainRegister select,
-.MainRegister textarea {
-    max-width: 100%;
-}
-
-.register-page footer {
-    position: relative;
-    bottom: auto;
-    z-index: 2;
+/* Contenedor principal estilo "tarjeta literaria" */
+.MainRegister {
+    background-color: #ffffff;
+    max-width: 500px;
     width: 100%;
-    min-height: 70px;
-    height: auto;
+    margin: 50px auto;
+    padding: 45px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(74, 53, 37, 0.08);
+    border: 1px solid #e8dbcc;
+    position: relative;
+}
+
+/* Detalle decorativo superior tipo lomo de libro o separador */
+.MainRegister::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 40px;
+    right: 40px;
+    height: 4px;
+    background: linear-gradient(90deg, #8c6d53, #d4a373);
+    border-radius: 0 0 4px 4px;
+}
+
+/* Título principal con toque editorial */
+.MainRegister h2 {
+    font-family: 'Merriweather', serif;
+    color: #3b2a1a;
+    font-weight: 700;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+}
+
+/* Estilos de los campos del formulario de Django */
+.MainRegister form p {
+    margin-bottom: 20px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-around;
-    gap: 12px 24px;
-    padding: 14px clamp(16px, 4vw, 56px);
-    border-top: 1px solid rgba(255, 255, 255, .12);
-    background: rgba(12, 13, 29, .9);
+    flex-direction: column;
+    text-align: left;
 }
 
-.register-page footer ul {
-    margin-left: 0;
+.MainRegister label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #5c4d44;
+    margin-bottom: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-.register-page footer ul li {
-    color: #fff;
-    font-family: "DM Sans", sans-serif;
+.MainRegister input[type="text"],
+.MainRegister input[type="password"],
+.MainRegister input[type="email"],
+.MainRegister input[type="date"],
+.MainRegister select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #dcd2c4;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #fcf9f5;
+    color: #2c221e;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.MainRegister input:focus,
+.MainRegister select:focus {
+    outline: none;
+    border-color: #8c6d53;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(140, 109, 83, 0.12);
+}
+
+/* Mensajes de error o ayuda de Django */
+.MainRegister .helptext, 
+.MainRegister ul.errorlist {
+    font-size: 0.8rem;
+    color: #8a7363;
+    margin-top: 5px;
+    padding-left: 0;
     list-style: none;
 }
 
-.register-page footer ul li a {
-    text-align: center;
+.MainRegister ul.errorlist {
+    color: #b94a3a;
+    font-weight: 500;
 }
 
-@media (max-width: 700px) {
-    .MainRegister {
-        min-height: calc(100vh - 260px);
-        padding: 28px 20px;
-    }
+/* Botón principal de registro ("Unirme a la comunidad") */
+.MainRegister input[type="submit"] {
+    width: 100%;
+    background-color: #4a3525;
+    color: #ffffff;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 15px;
+    box-shadow: 0 4px 12px rgba(74, 53, 37, 0.2);
+}
 
-    .register-page footer {
-        justify-content: flex-start;
-        gap: 12px 24px;
-        padding: 16px;
-    }
+.MainRegister input[type="submit"]:hover {
+    background-color: #35251a;
+    box-shadow: 0 6px 15px rgba(74, 53, 37, 0.3);
+    transform: translateY(-1px);
+}
 
-    .register-page footer ul {
-        flex: 1 1 180px;
-    }
+/* Sección de enlaces inferiores */
+.MainRegister p:last-of-type {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #6e5e52;
+}
+
+.MainRegister a {
+    color: #8c6d53;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.MainRegister a:hover {
+    text-decoration: underline;
+    color: #4a3525;
 }

@@ -1,24 +1,25 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %} Iniciar Sesión {% endblock %}
+{% block extra_css %}
+<!-- Si tu archivo esta dentro de una carpeta css, recuerda poner 'css/login.css' -->
+<link rel="stylesheet" href="{% static 'CSS/login.css' %}">
+{% endblock %}
+
+{% block title %} Iniciar Sesión | Librería Café {% endblock %}
 
 {% block content %}
-<section>
-    <h1>Iniciar Sesión</h1>
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
+<div class="contenedor-login">
+    {% if user.is_authenticated %}
+    <script>window.location.href = "{% url 'index' %}";</script>
+    {% else %}
+    <h2>Iniciar sesión</h2>
+    <form id="Formulario" method="POST">
+        {% csrf_token %}
+        {{ form }}
+        <input value="Iniciar Sesión" type="submit">
+    </form>
+    <p>¿Aún no tienes cuenta? <a href="{% url 'register' %}">¡Regístrate ya!</a></p>
     {% endif %}
-
-    <div class="contenedorF">
-        <form action="{% url 'login' %}" method="POST">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Ingresar</button>
-        </form>
-        <p>¿Aún no tienes cuenta? 
-            <a href="{% url 'signup' %}">Regístrate aquí</a>
-        </p>
-    </div>
-</section>
+</div>
 {% endblock %}
