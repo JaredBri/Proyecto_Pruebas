@@ -1,0 +1,137 @@
+.register-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(90deg, rgba(12, 12, 29, .82), rgba(25, 16, 40, .65) 52%, rgba(12, 12, 29, .8)),
+        url('./images/landingpage.jpg') center 42% / cover fixed;
+}
+
+.MainRegister {
+    width: min(520px, calc(100% - 36px));
+    min-height: calc(100vh - 142px);
+    height: auto;
+    position: relative;
+    margin: 0 auto;
+    padding: 32px clamp(20px, 5vw, 42px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 14px;
+    background: rgba(15, 17, 35, .68);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .34);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff;
+    font-family: "DM Sans", sans-serif;
+}
+
+.MainRegister p {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.MainRegister p a {
+    color: #ffd18a;
+    text-decoration: none;
+}
+
+.MainRegister p a:hover {
+    color: #fff;
+}
+
+.MainRegister h2 {
+    margin-bottom: 25px;
+    color: #ffe0aa;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.MainRegister input[type=submit] {
+    width: 200px;
+    height: 40px;
+    display: block;
+    margin: 25px auto 0;
+    border: 0;
+    border-radius: 5px;
+    background: linear-gradient(110deg, #ed536d, #ba4775);
+    box-shadow: 0 8px 24px rgba(191, 71, 117, .3);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.MainRegister input[type=text],
+.MainRegister input[type=password],
+.MainRegister input[type=email] {
+    width: min(350px, 100%);
+    height: 45px;
+    display: block;
+    margin: 15px auto;
+    padding-left: 10px;
+    border: 2px solid rgba(218, 220, 224, .8);
+    border-radius: 5px;
+    font-family: "DM Sans", sans-serif;
+}
+
+.MainRegister input[type=text]:focus,
+.MainRegister input[type=password]:focus,
+.MainRegister input[type=email]:focus {
+    outline: none;
+    border-color: #ffb585;
+    box-shadow: 0 0 0 3px rgba(255, 181, 133, .2);
+}
+
+.MainRegister input,
+.MainRegister select,
+.MainRegister textarea {
+    max-width: 100%;
+}
+
+.register-page footer {
+    position: relative;
+    bottom: auto;
+    z-index: 2;
+    width: 100%;
+    min-height: 70px;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px 24px;
+    padding: 14px clamp(16px, 4vw, 56px);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(12, 13, 29, .9);
+}
+
+.register-page footer ul {
+    margin-left: 0;
+}
+
+.register-page footer ul li {
+    color: #fff;
+    font-family: "DM Sans", sans-serif;
+    list-style: none;
+}
+
+.register-page footer ul li a {
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .MainRegister {
+        min-height: calc(100vh - 260px);
+        padding: 28px 20px;
+    }
+
+    .register-page footer {
+        justify-content: flex-start;
+        gap: 12px 24px;
+        padding: 16px;
+    }
+
+    .register-page footer ul {
+        flex: 1 1 180px;
+    }
+}

@@ -1,0 +1,307 @@
+:root {
+    --color-bg: #FAF6F0;           /* Fondo tono papel vintage */
+    --color-card-bg: #FFFFFF;     /* Fondo de tarjetas */
+    --color-primary: #5C3D2E;     /* Madera cálida oscura */
+    --color-secondary: #B85C38;   /* Terracota / Cuero */
+    --color-accent: #E0C097;      /* Beige / Madera clara */
+    --color-text: #2C221E;        /* Texto café muy oscuro */
+    --color-muted: #7A685D;       /* Texto secundario suave */
+    --font-title: 'Merriweather', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    }
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: var(--font-title);
+    }
+
+/* Top Bar & Header */
+.top-bar {
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    padding: 6px 0;
+    }
+
+    .navbar-cozy {
+        background-color: #FFFDF9;
+        border-bottom: 2px solid #EFE6D8;
+        box-shadow: 0 2px 10px rgba(92, 61, 46, 0.05);
+    }
+
+    .navbar-brand {
+        color: var(--color-primary) !important;
+        font-weight: 700;
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        color: var(--color-text) !important;
+        font-weight: 500;
+        margin: 0 4px;
+        transition: color 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+        color: var(--color-secondary) !important;
+    }
+
+    .btn-cozy {
+        background-color: var(--color-secondary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 18px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-cozy:hover {
+        background-color: #9C4B2B;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .btn-outline-cozy {
+        border: 1px solid var(--color-secondary);
+        color: var(--color-secondary);
+        background: transparent;
+        border-radius: 8px;
+    }
+
+    .btn-outline-cozy:hover {
+        background-color: var(--color-secondary);
+        color: white;
+    }
+
+    /* Buscador */
+    .search-input {
+        border: 1px solid #E0D5C1;
+        border-radius: 20px 0 0 20px;
+        background-color: #FAF6F0;
+        padding-left: 15px;
+    }
+
+    .search-input:focus {
+        background-color: #FFFFFF;
+        border-color: var(--color-secondary);
+        box-shadow: none;
+    }
+
+    .search-btn {
+        border-radius: 0 20px 20px 0;
+        background-color: var(--color-primary);
+        color: white;
+        border: none;
+        padding: 0 15px;
+    }
+
+    .search-btn:hover {
+        background-color: var(--color-secondary);
+        color: white;
+    }
+
+    /* Footer */
+    footer {
+        background-color: var(--color-primary);
+        color: #EFE6D8;
+        margin-top: auto;
+    }
+
+    footer a {
+        color: var(--color-accent);
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        color: #FFFFFF;
+        text-decoration: underline;
+    }
+
+    /* Card Warm Decorator */
+    .card {
+        border: 1px solid #EFE6D8;
+        border-radius: 12px;
+        background-color: var(--color-card-bg);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(92, 61, 46, 0.08);
+    }
+
+    .dropdown-menu {
+    z-index: 1050 !important;
+    }
+
+    .dropdown-item {
+        color: #333333 !important; /* Fuerza color de texto oscuro */
+    }
+
+    .dropdown-item:hover {
+        background-color: #f8f9fa !important;
+    }
+
+/* ==========================================
+   Estilos Acogedores para Menús Desplegables
+   ========================================== */
+
+/* 1. Contenedor del menú desplegable (Navbar y Landing) */
+.dropdown-menu,
+.dropdown-menu-landing {
+    border: 1px solid rgba(211, 84, 0, 0.12); /* Borde suave en tono terracota */
+    border-radius: 14px;
+    background-color: #fffdfa; /* Blanco cálido / marfil */
+    box-shadow: 0 10px 25px rgba(60, 40, 20, 0.12); /* Sombra suave y cálida */
+    padding: 0.5rem 0;
+    margin-top: 0.6rem !important;
+    max-height: 320px; /* Límite para cuando tengas decenas de categorías */
+    overflow-y: auto;  /* Scroll elegante automático */
+    backdrop-filter: blur(5px);
+}
+
+/* Personalización de la barra de desplazamiento interna (Scrollbar) */
+.dropdown-menu::-webkit-scrollbar,
+.dropdown-menu-landing::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb,
+.dropdown-menu-landing::-webkit-scrollbar-thumb {
+    background-color: #e2d7c7;
+    border-radius: 10px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb:hover,
+.dropdown-menu-landing::-webkit-scrollbar-thumb:hover {
+    background-color: #cbb499;
+}
+
+/* 2. Elementos individuales de la lista (Opciones de categorías) */
+.dropdown-menu .dropdown-item,
+.dropdown-menu-landing .dropdown-item {
+    color: #4a3b32; /* Café oscuro legible y suave */
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+}
+
+/* Iconos integrados dentro del menú */
+.dropdown-menu .dropdown-item i,
+.dropdown-menu-landing .dropdown-item i {
+    color: #d35400; /* Color distintivo warm */
+    transition: transform 0.2s ease;
+}
+
+/* 3. Efecto al pasar el cursor (Hover) */
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu-landing .dropdown-item:hover {
+    background-color: #f7ede2; /* Color crema/café suave */
+    color: #b33900;
+    padding-left: 1.5rem; /* Pequeño desplazamiento a la derecha */
+}
+
+.dropdown-menu .dropdown-item:hover i,
+.dropdown-menu-landing .dropdown-item:hover i {
+    transform: scale(1.15); /* El icono resalta levemente */
+}
+
+/* 4. Separadores de línea entre elementos si los usas */
+.dropdown-divider {
+    border-top: 1px solid #f0e6d8;
+    margin: 0.4rem 0;
+}
+
+/* ==========================================
+   Estilos para Catálogo y Filtro de Categorías
+   ========================================== */
+
+.img-portada-libro {
+    height: 280px;
+    object-fit: cover;
+}
+
+.sin-imagen-portada {
+    height: 280px;
+    background-color: #7A685D;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.separador-categoria {
+    width: 25%;
+    opacity: 0.25;
+    border-color: var(--color-primary);
+}
+
+/* Contenedor principal para alinear Usuario y Carrito */
+.acciones-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem; /* Espacio entre el login y el carrito */
+}
+
+/* Estilos del enlace de Usuario / Login */
+.usuario a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem; /* Espacio entre el icono de la persona y el texto Login */
+    text-decoration: none;
+    color: #2c3e50; /* Color oscuro para el texto e icono */
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+/* Tamaño del icono de persona */
+.usuario a i {
+    font-size: 1.4rem;
+}
+
+/* Efecto al pasar el cursor sobre Login */
+.usuario a:hover {
+    color: #d35400; /* Cambia a tu color primario al hacer hover */
+}
+
+/* Estilos del botón Carrito en CSS puro */
+.btn-carrito {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d35400;
+    border-radius: 8px;
+    color: #d35400;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-carrito:hover {
+    background-color: #d35400;
+    color: #ffffff;
+}
+
+/* Badge (contador) flotante del carrito */
+.badge-carrito {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #e74c3c;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 0.15rem 0.4rem;
+    border-radius: 50%;
+}

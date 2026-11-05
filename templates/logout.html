@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'login.css' %}">
+{% endblock %}
+
+{% block title %}Cerrar sesión{% endblock %}
+
+{% block content %}
+<div class="mainLogin">
+    <h2>Sesión cerrada</h2>
+    <p>Has cerrado sesión correctamente.</p>
+    <p>
+        <a href="/Login/">Iniciar sesión nuevamente</a>
+        o
+        <a href="/">Volver al inicio</a>
+    </p>
+</div>
+
+<script>
+    setTimeout(function () {
+        window.location.href = "/Login/";
+    }, 2000);
+</script>
+{% endblock %}

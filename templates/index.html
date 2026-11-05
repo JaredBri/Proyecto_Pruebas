@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Inicio - Librería Virtual{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Landing Page de la web -->
+<section class="seccion-landing">
+    <div class="contenido-landing">
+        <h1 class="titulo-landing">Encuentra tu próximo mundo entre páginas y aroma a café.</h1>
+        <p class="texto-landing">
+            Explora miles de títulos en nuestra acogedora librería virtual. De la fantasía a la historia, de la ficción al misterio, descubre historias que te cautivarán.
+        </p>
+
+        <!-- Botón Desplegable de Categorías -->
+        <div class="dropdown d-inline-block">
+            <button class="btn btn-cozy shadow-sm px-4 py-2 dropdown-toggle" type="button" id="dropdownLandingCategorias" data-bs-toggle="dropdown" aria-expanded="false">
+                Explora Categorías
+            </button>
+            
+            <ul class="dropdown-menu dropdown-menu-landing shadow mt-2" aria-labelledby="dropdownLandingCategorias">
+                {% for cat in categorias %}
+                    <li>
+                        <a class="dropdown-item py-2 px-3 d-flex align-items-center" href="{% url 'filtrar_categoria' cat.nombre %}">
+                            <i class="bi bi-bookmark-fill me-2 opacity-75"></i> {{ cat.nombre }}
+                        </a>
+                    </li>
+                {% empty %}
+                    <li><span class="dropdown-item text-muted">Sin categorías disponibles</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- sección de carrusel -->
+<div class="contenedor container my-4">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="display-6 fw-bold">Novedades y Destacados</h1>
+            <p class="text-muted">Explora las lecturas recomendadas de la semana</p>
+        </div>
+    </div>
+
+    <div id="carouselExampleDark" class="carousel carousel-dark slide shadow-sm rounded-3 overflow-hidden mx-auto" style="max-width: 400px;" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            {% for libro in libros_carrusel %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}" data-bs-interval="5000">
+                <a href="{% url 'detalle_libro' libro.id %}">
+                    {% if libro.portada %}
+                        <img src="{{ libro.portada.url }}" class="d-block w-100" alt="{{ libro.nombre }}">
+                    {% else %}
+                        <img src="{% static 'images/landingpage.jpg' %}" class="d-block w-100" alt="Sin portada" style="height: 400px; object-fit: cover;">
+                    {% endif %}
+                </a>
+                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 text-white rounded p-2 mb-3">
+                    <h5 class="mb-1"><a href="{% url 'detalle_libro' libro.id %}" class="text-white text-decoration-none">{{ libro.nombre }}</a></h5>
+                    <p class="mb-0 small">{{ libro.descripcion_corta }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center p-3">No hay publicaciones para el carrusel.</p>
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+</div>
+
+<!-- Sección Te podría gustar -->
+<section id="podria" class="seccion-recomendados">
+    <h2 class="titulo-seccion">Te podría gustar</h2>
+
+    <div class="contenedor-tarjeta">
+        {% for libro in libros_destacados %}
+        <a href="{% url 'detalle_libro' libro.id %}" class="tarjeta-link">
+            <div class="tarjeta-libro">
+                {% if libro.portada %}
+                    <img src="{{ libro.portada.url }}" alt="{{ libro.nombre }}">
+                {% else %}
+                    <img src="{% static 'images/landingpage.jpg' %}" alt="Sin portada">
+                {% endif %}
+                <h3>{{ libro.nombre }}</h3>
+                <p class="autor">{{ libro.autor }}</p>
+                <p class="precio">${{ libro.precio }}</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

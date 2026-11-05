@@ -1,0 +1,170 @@
+/* ==========================================
+   Reset y Contenedor Principal
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor-principal {
+    max-width: 1320px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ==========================================
+   Encabezado de Categoría
+   ========================================== */
+.encabezado-categoria {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.titulo-categoria {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2c221e;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo-categoria {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.separador-categoria {
+    width: 80px;
+    height: 3px;
+    background-color: #d35400;
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* ==========================================
+   Catálogo con Flex-Wrap
+   ========================================== */
+.grilla-libros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+/* Tarjeta de Libro */
+.tarjeta-libro {
+    flex: 1 1 260px;
+    max-width: 300px;
+    background: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-libro:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Contenedor e Imagen de Portada */
+.contenedor-portada {
+    height: 280px;
+    width: 100%;
+    background-color: #fcfbf9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.img-portada-libro {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 8px;
+    display: block;
+}
+
+.sin-imagen-portada {
+    height: 280px;
+    width: 100%;
+    background-color: #7a685d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+/* Contenido de la Tarjeta */
+.cuerpo-tarjeta {
+    padding: 1.2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.titulo-libro {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2c221e;
+    margin-bottom: 0.4rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.autor-libro {
+    font-size: 0.85rem;
+    color: #888888;
+    margin-bottom: 0.6rem;
+}
+
+.precio-libro {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a6b3c;
+    margin-bottom: 1rem;
+}
+
+/* Botón estilo Cozy */
+.btn-cozy-outline {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    color: #d35400;
+    border: 1px solid #d35400;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: auto;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cozy-outline:hover {
+    background-color: #d35400;
+    color: #ffffff;
+}
+
+/* Estado Vacío */
+.estado-vacio {
+    width: 100%;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #6c757d;
+}
+
+.icono-vacio {
+    font-size: 3.5rem;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+    display: block;
+}

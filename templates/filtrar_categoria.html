@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ categoria.nombre }} - Librería Café{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/filtro_categoria.css' %}">
+{% endblock %}
+{% block content %}
+<div class="contenedor-principal">
+    <!-- Encabezado de la Categoría -->
+    <header class="encabezado-categoria">
+        <h1 class="titulo-categoria">{{ categoria.nombre }}</h1>
+        <p class="subtitulo-categoria">Explora las historias disponibles dentro de este género</p>
+        <div class="separador-categoria"></div>
+    </header>
+
+    <section class="grilla-libros">
+        {% for libro in libros %}
+            <article class="tarjeta-libro">
+                {% if libro.portada %}
+                    <div class="contenedor-portada">
+                        <img src="{{ libro.portada.url }}" class="img-portada-libro" alt="{{ libro.titulo }}">
+                    </div>
+                {% else %}
+                    <div class="sin-imagen-portada">
+                        <span>Sin Imagen</span>
+                    </div>
+                {% endif %}
+                
+                <div class="cuerpo-tarjeta">
+                    <h3 class="titulo-libro">{{ libro.nombre }}</h3>
+                    <p class="autor-libro">{{ libro.autor }}</p>
+                    
+                    {% if libro.precio %}
+                        <p class="precio-libro">${{ libro.precio }}</p>
+                    {% endif %}
+                    
+                    <a href="{% url 'detalle_libro' libro.id %}" class="btn-cozy-outline">
+                        Ver Libro
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <div class="estado-vacio">
+                <i class="bi bi-book-half icono-vacio"></i>
+                <h3>Aún no hay libros en esta categoría</h3>
+                <p>Pronto agregaremos nuevos títulos a nuestro catálogo.</p>
+                <a href="{% url 'index' %}" class="btn-cozy">Volver al inicio</a>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
