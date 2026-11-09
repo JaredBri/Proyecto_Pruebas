@@ -9,7 +9,7 @@ urlpatterns = [
     path('categoria/<str:nombre_categoria>/', views.filtrar_categoria, name='filtrar_categoria'),
     path('perfil/<int:id>/', views.perfil, name='perfil'),
     path('login/', LoginView.as_view(), name='login'),
-    path('Logout/', LogoutView.as_view(template_name='logout.html'), name='logout'),
+    path('logout/', LogoutView.as_view(template_name='logout.html'), name='logout'),
     path('register/', RegisterView.as_view(), name='register'),
 
     path('nosotros/', views.nosotros, name='nosotros'),
