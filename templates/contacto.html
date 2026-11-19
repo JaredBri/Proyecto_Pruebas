@@ -1,8 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
-
-{% block extra_css %}
-{% endblock %}
+{% block title %}Contacto - Librería Café{% endblock %}
 
 {% block content %}
+<div class="container my-5" style="max-width: 700px;">
+    <h1 class="fw-bold mb-3"><i class="bi bi-envelope me-2"></i>Contacto</h1>
+    <p>¿Buscas un libro que no está en el catálogo o tienes dudas sobre tu pedido? Escríbenos.</p>
+    <ul class="list-unstyled fs-5">
+        <li class="mb-2"><i class="bi bi-envelope me-2"></i>contacto@libreria.cl</li>
+        <li class="mb-2"><i class="bi bi-clock me-2"></i>Atención online 24/7</li>
+        <li class="mb-2"><i class="bi bi-shop me-2"></i>Tienda física: lunes a sábado, 10:00 a 20:00</li>
+    </ul>
+</div>
 {% endblock %}

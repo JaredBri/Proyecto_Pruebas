@@ -4,7 +4,7 @@
 {% block title %} Perfil de Usuario | Librería {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'CSS/usuario.css' %}">
+<link rel="stylesheet" href="{% static 'css/usuario.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -56,8 +56,11 @@
             </ul>
 
             <div class="profile-actions">
-                <a href="#" class="btn btn-secondary">Editar Perfil</a>
-                <a method="post" href="{% url 'logout' %}" class="btn btn-danger">Cerrar Sesión</a>
+                <a href="{% url 'editar_perfil' %}" class="btn btn-secondary">Editar Perfil</a>
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Cerrar Sesión</button>
+                </form>
             </div>
         </section>
 

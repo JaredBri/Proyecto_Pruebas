@@ -2,9 +2,6 @@ from django.db import models
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import (BaseUserManager, AbstractBaseUser, PermissionsMixin)
 
-# super usuario: jared
-# password: 123456
-
 class UserManager(BaseUserManager):
     def create_user(self, correo,usuario, password=None,fecha_nacimiento=None,nombre=None,apellido=None,rut=None, **extra_fields):
         if not correo:
@@ -86,6 +83,14 @@ class Carrito(models.Model):
 
     def __str__(self):
         return f"Carrito {self.id} - Usuario: {self.usuario}"
+
+    # total a pagar del carrito (suma de subtotales)
+    def total(self):
+        return sum(item.subtotal() for item in self.items.select_related('libro'))
+
+    # cantidad de libros (unidades) en el carrito
+    def cantidad_items(self):
+        return sum(item.cantidad for item in self.items.all())
 
 class Categoria(models.Model):
     nombre = models.CharField(max_length=50)

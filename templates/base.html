@@ -69,9 +69,9 @@
                 </ul>
 
                 <!-- Buscador -->
-                <form class="d-flex me-3" role="search" method="GET" action="#">
+                <form class="d-flex me-3" role="search" method="GET" action="{% url 'buscar' %}">
                     <div class="input-group">
-                        <input class="form-control search-input" type="search" placeholder="Buscar libro, autor..." name="q">
+                        <input class="form-control search-input" type="search" placeholder="Buscar libro, autor..." name="q" value="{{ request.GET.q|default:'' }}">
                         <button class="btn search-btn" type="submit">
                             <i class="bi bi-search"></i>
                         </button>
@@ -123,6 +123,16 @@
     </nav>
 
     <main>
+        {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% block content %}
         <!-- Aquí se renderiza la vista -->
         {% endblock %}
@@ -139,7 +149,7 @@
                 <div class="col-md-4">
                     <h5 class="mb-3">Explora</h5>
                     <ul class="list-unstyled small">
-                        <li class="mb-2"><a href="#">Ciencia Ficción</a></li>
+                        <li class="mb-2"><a href="{% url 'index' %}">Catálogo</a></li>
                         <li class="mb-2"><a href="{% url 'nosotros' %}">Nosotros</a></li>
                         <li class="mb-2"><a href="{% url 'contacto' %}">Contactanos</a></li>
                     </ul>

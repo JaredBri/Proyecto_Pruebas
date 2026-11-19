@@ -8,8 +8,10 @@ El sistema cuenta con una aplicación principal denominada libreria, encargada d
 FUNCIONALIDADES
 
 Gestión de usuarios
-Registro de nuevos usuarios.
-Inicio y cierre de sesión.
+Registro de nuevos usuarios (validación de RUT, contraseña segura y consentimiento de datos).
+Inicio de sesión con nombre de usuario o correo, y cierre de sesión.
+Bloqueo temporal tras 5 intentos fallidos de inicio de sesión.
+Edición de datos personales desde el perfil.
 Autenticación mediante Django.
 Almacenamiento seguro de contraseñas mediante hash.
 Visualización de perfiles de usuario.
@@ -25,19 +27,23 @@ Información sobre autores y editoriales.
 Gestión de precios y stock.
 Soporte para portadas de libros.
 Información sobre idioma y tipo de encuadernación.
+ISBN único y validado (ISBN-10 o ISBN-13).
 
-CARRITO DE COMPRAS
+BÚSQUEDA
 
-Modelos para representar los carritos de los usuarios.
-Registro de artículos asociados a cada carrito.
-Almacenamiento de cantidades.
-Cálculo de subtotales por artículo(En desarrollo).
-Nota: la estructura de datos del carrito está implementada, pero las operaciones completas de compra todavía requieren desarrollo.
+Buscador en la barra de navegación por título, autor o editorial (/buscar/?q=).
+Mensaje "No se encontraron libros" cuando no hay coincidencias.
+
+CARRITO DE COMPRAS (parcial en la versión alfa)
+
+Modelos Carrito e ItemCarrito con cálculo de subtotal por libro y total del carrito.
+Vista del carrito.
+Nota: las operaciones de compra (agregar, quitar, pagar) se implementarán en la siguiente iteración.
 
 ADMINISTRACIÓN
 
 Panel administrativo de Django.
-Registro y gestión de libros.
+Registro y gestión de libros (con validación de precio no negativo).
 Registro y gestión de categorías.
 Búsqueda de libros por nombre, autor y editorial.
 Filtros por categoría, idioma y encuadernación.
@@ -53,6 +59,8 @@ JavaScript para interactividad del sitio web.
 Django ORM para gestión y consultas a la base de datos.
 Django Authentication para autenticación y gestión de usuarios.
 Pillow como soporte para imágenes y portadas de libros.
+Coverage para medir la cobertura de las pruebas.
+GitHub Actions para ejecutar las pruebas automáticamente en cada push.
 
 ESTRUCTURA DEL PROYECTO
 
@@ -86,6 +94,10 @@ Proyecto_Pruebas/
 │
 ├── templates/
 │   ├── base.html
+│   ├── 404.html
+│   ├── 500.html
+│   ├── buscar.html
+│   ├── editar_perfil.html
 │   ├── index.html
 │   ├── detalle_libro.html
 │   ├── filtrar_categoria.html
@@ -97,6 +109,9 @@ Proyecto_Pruebas/
 │   ├── nosotros.html
 │   └── logout.html
 │
+├── .github/workflows/pruebas.yml   (pipeline de pruebas)
+├── logs/                          (se crea solo: seguridad.log)
+├── CORRECCIONES.md                (problemas encontrados y su corrección)
 ├── manage.py
 ├── requirements.txt
 └── README.md
@@ -165,12 +180,34 @@ PRUEBAS
 El proyecto contiene pruebas automatizadas en: libreria/tests.py
 Para ejecutarlas: python manage.py test
 
-Las pruebas contemplan: 
-Creación de usuarios y verificación del hash de contraseñas.
-Creación de libros y categorías.
-Asociación de libros con categorías.
-Creación de carritos y artículos. (En desarrollo)
-Verificación de cantidades y subtotales.(En desarrollo)
+Las pruebas están organizadas por requerimiento funcional (una clase por RF) y cada
+prueba corresponde a un criterio de aceptación (CA). Total: 36 pruebas.
+
+RF01RegistroTests        9 CA
+RF02LoginTests           5 CA
+RF03LogoutTests          2 CA
+RF04CatalogoTests        4 CA
+RF05BusquedaTests        4 CA
+RF06CarritoTests         2 CA  (parcial: vista y cálculo de totales del modelo)
+RF07AdministracionTests  4 CA
+RF08RolesTests           3 CA
+HU03EditarPerfilTests    3 CA
+
+Ejecutar un solo RF: python manage.py test libreria.tests.RF02LoginTests
+
+Cobertura:
+coverage run --source=libreria manage.py test
+coverage report --omit="*/migrations/*"
+
+Integración continua: el archivo .github/workflows/pruebas.yml ejecuta las pruebas en GitHub
+cada vez que se hace push (usa SQLite para no depender de MySQL).
+
+El archivo CORRECCIONES.md detalla los problemas detectados por las pruebas y cómo se corrigieron.
+
+RESPALDO DE LA BASE DE DATOS
+
+Crear respaldo:   python manage.py dumpdata --exclude contenttypes --exclude auth.permission --indent 2 > respaldo.json
+Restaurar:        python manage.py loaddata respaldo.json
 
 MODELOS PRINCIPALES
 
@@ -189,16 +226,22 @@ Representa el carrito asociado a un usuario.
 ItemCarrito
 Representa los libros y cantidades dentro de un carrito.
 
-SEGURIDAD
+SEGURIDAD (OWASP Top 10 / ISO 27001 / Ley 21.459)
 
-Las contraseñas se almacenan mediante los mecanismos de hash de Django.
-La autenticación se gestiona mediante el sistema de usuarios de Django.
-El proyecto debe configurarse con DEBUG = False antes de desplegarse en producción.
-Las credenciales de base de datos y la clave secreta deben mantenerse fuera del repositorio público.
+A01 Control de acceso: un usuario solo puede ver y editar su propio perfil; el panel admin es solo para staff.
+A02 Criptografía: contraseñas con hash PBKDF2 de Django, nunca en texto plano.
+A03 Inyección: consultas mediante el ORM de Django (parametrizadas) y escape automático de HTML en las plantillas.
+A05 Configuración: páginas de error propias sin detalles técnicos, cookies HttpOnly, protección CSRF y anti-clickjacking.
+A07 Autenticación: validadores de contraseña de Django y bloqueo de 5 minutos tras 5 intentos fallidos.
+A09 Registro y monitoreo: logins exitosos/fallidos, bloqueos y cambios de perfil en logs/seguridad.log.
+Datos personales: consentimiento obligatorio al registrarse; RUT y usuario no editables.
+
+Antes de desplegar en producción: DEBUG = False, claves fuera del repositorio y activar
+SESSION_COOKIE_SECURE, CSRF_COOKIE_SECURE y SECURE_SSL_REDIRECT con HTTPS.
 
 ESTADO DEL PROYECTO
 
-Proyecto en desarrollo. Actualmente cuenta con la estructura principal de una librería virtual, catálogo de libros, gestión de usuarios, categorías y modelos relacionados con el carrito de compras.
+Versión alfa (producto mínimo viable). Actualmente cuenta con la estructura principal de una librería virtual, catálogo de libros, gestión de usuarios, categorías y modelos relacionados con el carrito de compras.
 Las funcionalidades pueden ampliarse progresivamente para incorporar un proceso completo de compra y otras herramientas de gestión comercial.
 
 AUTOR

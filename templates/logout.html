@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'login.css' %}">
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
 {% endblock %}
 
 {% block title %}Cerrar sesión{% endblock %}
@@ -12,7 +12,7 @@
     <h2>Sesión cerrada</h2>
     <p>Has cerrado sesión correctamente.</p>
     <p>
-        <a href="/Login/">Iniciar sesión nuevamente</a>
+        <a href="{% url 'login' %}">Iniciar sesión nuevamente</a>
         o
         <a href="/">Volver al inicio</a>
     </p>
@@ -20,7 +20,7 @@
 
 <script>
     setTimeout(function () {
-        window.location.href = "/Login/";
+        window.location.href = "{% url 'login' %}";
     }, 2000);
 </script>
 {% endblock %}

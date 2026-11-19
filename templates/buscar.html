@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Buscar: {{ q }} - Librería Café{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/filtro_categoria.css' %}">
+{% endblock %}
+{% block content %}
+<div class="contenedor-principal">
+    <!-- Encabezado de la búsqueda (RF-05) -->
+    <header class="encabezado-categoria">
+        <h1 class="titulo-categoria">Resultados de búsqueda</h1>
+        <p class="subtitulo-categoria">{% if q %}Mostrando {{ libros|length }} resultado(s) para «{{ q }}»{% else %}Escribe un título, autor o editorial en el buscador{% endif %}</p>
+        <div class="separador-categoria"></div>
+    </header>
+
+    <section class="grilla-libros">
+        {% for libro in libros %}
+            <article class="tarjeta-libro">
+                {% if libro.portada %}
+                    <div class="contenedor-portada">
+                        <img src="{{ libro.portada.url }}" class="img-portada-libro" alt="{{ libro.nombre }}">
+                    </div>
+                {% else %}
+                    <div class="sin-imagen-portada">
+                        <span>Sin Imagen</span>
+                    </div>
+                {% endif %}
+                
+                <div class="cuerpo-tarjeta">
+                    <h3 class="titulo-libro">{{ libro.nombre }}</h3>
+                    <p class="autor-libro">{{ libro.autor }}</p>
+                    
+                    {% if libro.precio %}
+                        <p class="precio-libro">${{ libro.precio }}</p>
+                    {% endif %}
+                    
+                    <a href="{% url 'detalle_libro' libro.id %}" class="btn-cozy-outline">
+                        Ver Libro
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            <div class="estado-vacio">
+                <i class="bi bi-book-half icono-vacio"></i>
+                <h3>No se encontraron libros</h3>
+                <p>Prueba con otro título, autor o editorial.</p>
+                <a href="{% url 'index' %}" class="btn-cozy">Volver al inicio</a>
+            </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

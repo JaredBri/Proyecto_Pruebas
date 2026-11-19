@@ -8,104 +8,22 @@
 {% endblock %}
 
 {% block content %}
+<!-- RF-06: en la versión alfa (MVP) el carrito cuenta con sus modelos (Carrito, ItemCarrito)
+     y esta vista. Las operaciones de compra se implementarán en la siguiente iteración. -->
 <div class="container cart-container my-5">
     <h2 class="mb-4 text-center fw-bold"><i class="bi bi-cart3 me-2"></i>Tu Carrito de Compras</h2>
 
-    {% if carrito and carrito.items %}
-        <div class="row g-4">
-            <!-- Lista de Artículos -->
-            <div class="col-lg-8">
-                <div class="card shadow-sm border-0 p-4">
-                    <div class="table-responsive">
-                        <table class="table align-middle mb-0">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Libro</th>
-                                    <th>Precio</th>
-                                    <th>Cantidad</th>
-                                    <th>Subtotal</th>
-                                    <th>Acción</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for item in carrito.items %}
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            {% if item.libro.portada %}
-                                                <img src="{{ item.libro.portada.url }}" alt="{{ item.libro.titulo }}" class="cart-item-img me-3">
-                                            {% else %}
-                                                <div class="cart-item-placeholder me-3"><i class="bi bi-book"></i></div>
-                                            {% endif %}
-                                            <div>
-                                                <h6 class="mb-0 fw-semibold">{{ item.libro.titulo }}</h6>
-                                                <small class="text-muted">{{ item.libro.autor }}</small>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>${{ item.libro.precio }}</td>
-                                    <td>
-                                        <div class="input-group input-group-sm quantity-group">
-                                            <button class="btn btn-outline-secondary" type="button">-</button>
-                                            <input type="text" class="form-control text-center" value="{{ item.cantidad }}" readonly>
-                                            <button class="btn btn-outline-secondary" type="button">+</button>
-                                        </div>
-                                    </td>
-                                    <td class="fw-bold text-primary">${{ item.subtotal }}</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-outline-danger" title="Eliminar producto">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Resumen de Compra -->
-            <div class="col-lg-4">
-                <div class="card shadow-sm border-0 p-4 summary-card">
-                    <h4 class="mb-3 fw-bold">Resumen del Pedido</h4>
-                    <hr>
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Subtotal</span>
-                        <span class="fw-semibold">${{ carrito.total }}</span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-3">
-                        <span>Envío estimado</span>
-                        <span class="text-success fw-semibold">Gratis</span>
-                    </div>
-                    <hr>
-                    <div class="d-flex justify-content-between mb-4 fs-5 fw-bold">
-                        <span>Total</span>
-                        <span class="text-primary">${{ carrito.total }}</span>
-                    </div>
-                    <button class="btn btn-primary w-100 py-2 fw-semibold mb-2">
-                        <i class="bi bi-bag-check me-2"></i> Proceder al Pago
-                    </button>
-                    <a href="{% url 'index' %}" class="btn btn-outline-secondary w-100 py-2">
-                        Continuar Comprando
-                    </a>
-                </div>
-            </div>
+    <div class="text-center py-5 card shadow-sm border-0 p-5">
+        <div class="empty-cart-icon mb-3">
+            <i class="bi bi-cart-x text-muted" style="font-size: 4rem;"></i>
         </div>
-    {% else %}
-        <!-- Estado Vacío del Carrito -->
-        <div class="text-center py-5 card shadow-sm border-0 p-5">
-            <div class="empty-cart-icon mb-3">
-                <i class="bi bi-cart-x text-muted" style="font-size: 4rem;"></i>
-            </div>
-            <h3 class="fw-semibold text-secondary">Tu carrito está vacío</h3>
-            <p class="text-muted mb-4">Parece que aún no has agregado ningún libro a tu colección.</p>
-            <div>
-                <a href="{% url 'index' %}" class="btn btn-primary px-4 py-2 fw-semibold">
-                    <i class="bi bi-book me-2"></i> Explorar Catálogo
-                </a>
-            </div>
+        <h3 class="fw-semibold text-secondary">Tu carrito está vacío</h3>
+        <p class="text-muted mb-4">Parece que aún no has agregado ningún libro a tu colección.</p>
+        <div>
+            <a href="{% url 'index' %}" class="btn btn-primary px-4 py-2 fw-semibold">
+                <i class="bi bi-book me-2"></i> Explorar Catálogo
+            </a>
         </div>
-    {% endif %}
+    </div>
 </div>
 {% endblock %}

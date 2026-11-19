@@ -1,0 +1,33 @@
+# Pipeline de integración continua: ejecuta las pruebas en cada push o pull request.
+# Usa SQLite (variable CI=true en settings.py) para no depender del servidor MySQL local.
+name: Pruebas Librería Virtual
+
+on: [push, pull_request]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias del sistema (mysqlclient)
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libmysqlclient-dev
+
+      - name: Instalar dependencias del proyecto
+        run: pip install -r requirements.txt
+
+      - name: Revisar configuración de Django
+        run: python manage.py check
+
+      - name: Ejecutar pruebas con cobertura
+        run: |
+          coverage run --source=libreria manage.py test
+          coverage report --omit="*/migrations/*"

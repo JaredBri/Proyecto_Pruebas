@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}{{ libro.titulo }} - Librería Virtual{% endblock %}
+{% block title %}{{ libro.nombre }} - Librería Virtual{% endblock %}
 
 {% block extra_css %}
 {% endblock %}
@@ -23,6 +23,15 @@
                     <span class="badge bg-secondary">{{ cat.nombre }}</span>
                 {% endfor %}
             </p>
+            <p><strong>Idioma:</strong> {{ libro.get_idioma_display }}</p>
+            <p><strong>Stock:</strong>
+                {% if libro.stock > 0 %}
+                    <span class="text-success">{{ libro.stock }} disponible(s)</span>
+                {% else %}
+                    <span class="text-danger">Agotado</span>
+                {% endif %}
+            </p>
+
             <hr>
             <p>{{ libro.descripcion_larga }}</p>
         </div>

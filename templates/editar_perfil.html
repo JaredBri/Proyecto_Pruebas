@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Editar Perfil | Librería Café {% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 600px;">
+    <h2 class="fw-bold mb-4"><i class="bi bi-pencil-square me-2"></i>Editar mis datos</h2>
+    <p class="text-muted">El nombre de usuario (@{{ user.usuario }}) y el RUT no se pueden modificar.</p>
+
+    <form method="post" class="card shadow-sm border-0 p-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-dark">Guardar cambios</button>
+            <a href="{% url 'perfil' user.id %}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

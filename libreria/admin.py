@@ -1,9 +1,11 @@
 from django.contrib import admin
 from django.utils.html import format_html
+from .forms import LibroAdminForm
 from .models import Categoria, Libros, Usuario
 
 @admin.register(Libros)
 class LibrosAdmin(admin.ModelAdmin):
+    form = LibroAdminForm  # valida que el precio no sea negativo
     # Agregamos 'boton_editar' al final de la lista
     list_display = ('nombre', 'autor', 'editorial', 'precio', 'idioma', 'boton_editar')
     search_fields = ('nombre', 'autor', 'editorial')
